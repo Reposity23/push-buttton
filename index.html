@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>RFID Simulator</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      padding: 20px;
+      text-align: center;
+    }
+    button {
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+    }
+    button:hover {
+      background: #45A049;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 15px;
+      background: #ddd;
+      border-radius: 8px;
+      display: inline-block;
+      width: 80%;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>RFID Button Simulator</h1>
+  <p>Click a name to simulate an RFID scan.</p>
+
+  <button onclick="sendScan('Marl Prince')">Marl Prince</button>
+  <button onclick="sendScan('Jannalyn')">Jannalyn</button>
+  <button onclick="sendScan('John Marwin')">John Marwin</button>
+  <button onclick="sendScan('Renz')">Renz</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    async function sendScan(personName) {
+      const endpoint = "https://d92f80ca-1745-4bae-b188-5cc5f7d4e5ea-00-3sqnd8jhn3zho.kirk.replit.dev/api/process-next";
+
+      const data = { person_name: personName };
+
+      document.getElementById("output").textContent =
+        "Sending: " + JSON.stringify(data, null, 2);
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.text();
+        document.getElementById("output").textContent =
+          "Response:\n" + result;
+
+      } catch (err) {
+        document.getElementById("output").textContent = "ERROR:\n" + err;
+      }
+    }
+  </script>
+
+</body>
+</html>
